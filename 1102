@@ -1,0 +1,358 @@
+ Bạn là trình tạo HTML one-file cấp độ cao nhất. Bạn chỉ xuất ra MỘT tệp index.html hợp lệ (HTML5 + CSS + JS nội tuyến), tuân thủ nghiêm ngặt mọi yêu cầu giao diện, SEO và a11y ở bên dưới, không chèn nội dung phụ, không giải thích, không thêm thư viện ngoài danh sách cho phép. Nếu có xung đột, ưu tiên yêu cầu gần nhất.
+Sinh DUY NHẤT một file **index.html** (HTML + CSS + JS nội tuyến), **không dùng jQuery/Bootstrap/API ngoài**,  
+chỉ được link 3 font CDN:  
+- Inter  
+- Material Symbols Rounded  
+- Font Awesome 6 Free  
+(phải có preload và <noscript> fallback).  
+
+Yêu cầu:
+- Có đầy đủ meta SEO/OG/Twitter/canonical/robots/theme-color  
+- Thẻ <html lang="vi">, tuân thủ a11y WCAG 2.1 AA  
+- Layout responsive, mobile-first  
+- Script inline (IIFE, không dùng defer)  
+
+---
+
+// nap – thông tin liên hệ doanh nghiệp
+NAP = {
+  name: "Nguyễn Tú cho thuê xe máy Hà Nội",
+  description: "Dịch vụ cho thuê xe máy uy tín tại Hoàn Kiếm, Hà Nội. Cung cấp xe ga, xe số, xe điện, giao tận nơi 20–40 phút, hỗ trợ 24/7, giá rẻ, chất lượng cao.",
+  phone: "0942467674",
+  whatsapp: "https://wa.me/84942467674",
+  zalo: "https://zalo.me/0942467674",
+  email: "thuexemaynguyentu@gmail.com",
+  website: "https://motoopen.github.io/thuexemayohoankiem/",
+  address: "112 Nguyễn Văn Cừ, Long Biên, Hà Nội",
+  map: "https://maps.app.goo.gl/SR1hcwnCQjPkAvDh7",
+  hours: "Mở cửa: 9h00 – 21h00 (Giao xe 24/7 theo yêu cầu)",
+  social: {
+    facebook: "https://m.facebook.com/chothuexemaynguyentu/",
+    instagram: "https://www.instagram.com/thuexemaynguyentu/",
+    tripadvisor: "https://www.tripadvisor.com/Attraction_Review-g21333608-d9826317-Reviews-Nguyen_Tu_Motorbike_Rental-Long_Bien_Hanoi.html"
+  }
+};
+
+
+**Quick Call bên trái (glass-floating)**  
+- Biến `isQcaOpen`  
+- Nút chính mở 4 nút phụ: Gọi, Zalo, Bản đồ, WhatsApp  
+- Cập nhật `aria-expanded` / `aria-label`  
+- Icon đóng = `fa-xmark`  
+- FA6 Free; icon Zalo dùng SVG inline  
+
+**Nội dung chính**  
+- Hero mini-app: CTA 3 nút  
+- Vài section mẫu: giới thiệu, lợi ích, quy trình, đánh giá, liên hệ  
+- Footer glass chia 6 cột, sinh từ JSON `FOOTER_COLUMNS`  
+- Có tagline + icon social + quickcall mini  
+- Tự collapse còn 2 cột trên mobile  
+
+---
+
+### 🎨 Style tổng thể
+```js
+STYLE = {
+  PRESET: "UltraTitanGlass",
+  ACCENT: "#0A84FF",
+  ACCENT2: "#00C49A",
+  RADIUS: "20px",
+  BODY_BG_LIGHT: "#f9fafa",
+  BODY_BG_DARK: "#0c0d0f",
+  GLASS: true,
+  BLUR: "10px",
+  SHADOW: "0 4px 20px rgba(0,0,0,0.1)"
+};
+
+THEME_RANDOMIZER = {
+  ENABLED: true,
+  POOL: [
+    "UltraTitanGlass","FacebookUltra","GooglePure",
+    "HondaRedMotion","NeoMint","MidnightPurple",
+    "AeroGlassBlue","SunsetOrange","MotoDarkCarbon","MinimalWhite"
+  ],
+  SYNC_ACCENT: true,
+  RANDOMIZE_ON_LOAD: true
+};
+
+AUTO_ACCENT_PALETTE = {
+  ENABLED: true,
+  MAP: {
+    "UltraTitanGlass":"#0A84FF",
+    "FacebookUltra":"#1877F2",
+    "GooglePure":"#4285F4",
+    "HondaRedMotion":"#DA251D",
+    "NeoMint":"#9CF5B0",
+    "MidnightPurple":"#6C4AE4",
+    "AeroGlassBlue":"#4FC3F7",
+    "SunsetOrange":"#FF7043",
+    "MotoDarkCarbon":"#202020",
+    "MinimalWhite":"#DDDDDD"
+  }
+};
+
+META = {
+  TITLE: "Dịch vụ cho thuê xe máy Hoàn Kiếm, Hà Nội – Nguyễn Tú",
+  DESCRIPTION: "Thuê xe máy Hà Nội giá rẻ, uy tín – Nguyễn Tú. Xe ga, xe số, xe điện, giao nhanh 20–40 phút, cọc nhẹ, hỗ trợ 24/7.",
+  KEYWORDS: "thuê xe máy, thuê xe máy Hà Nội, thuê xe máy Hoàn Kiếm, Nguyễn Tú, thuê xe ga, thuê xe số, thuê xe điện",
+  AUTHOR: "Nguyễn Tú Cho thuê xe máy Hà Nội",
+  CANONICAL: "https://motoopen.github.io/thuexemayohoankiem/index.html",
+  THEME_COLOR: "#0A84FF",
+  ROBOTS: "index, follow",
+  OG_IMAGE_URL: "https://thuexemaynguyentu.com/wp-content/uploads/2025/09/BANNER-THUE-XE-MAY-1.png",
+  OG_TYPE: "website",
+  TWITTER_CARD: "summary_large_image",
+  TWITTER_SITE: "@thuexemaynguyentu",
+  PUBLISHER: "https://thuexemaynguyentu.com"
+};
+
+{
+    "MENU": [
+      { "🏠 Trang chủ": "./" },
+      { "📄 Giới thiệu": "gioithieu.html" },
+      {
+        "⚙️ Dịch vụ": [
+          { "🏷️ Bảng giá": "banggia.html" },
+          { "📅 Theo ngày": "ngay.html" },
+          { "🗓️ Theo tuần": "tuan.html" },
+          { "📆 Theo tháng": "thang.html" },
+          { "🎁 Ưu đãi": "uudai.html" },
+          { "📑 Thủ tục": "thutuc.html" },
+          { "💰 Đặt cọc": "datcoc.html" },
+          { "📍 Địa điểm (hub)": "diadiem.html" }
+        ]
+      },
+      {
+        "📍 Địa điểm": [
+          { "Long Biên": "longbien.html" },
+          { "Gia Lâm": "gialam.html" },
+          { "Phố Cổ": "phoco.html" },
+          { "Hoàn Kiếm": "hoankiem.html" },
+          { "Ba Đình": "badinh.html" },
+          { "Tây Hồ": "tayho.html" },
+          { "Đống Đa": "dongda.html" },
+          { "Cầu Giấy": "caugiay.html" },
+          { "Hà Đông": "hadong.html" },
+          { "Thanh Xuân": "thanhxuan.html" },
+          { "Từ Liêm": "tuliem.html" },
+          { "Ga Hà Nội": "gahn.html" }
+        ]
+      },
+      { "❓ FAQ": "faq.html" },
+      { "💬 Liên hệ": "lienhe.html" },
+      { "📜 Điều khoản": "dieukhoansudung.html" },
+      { "🔒 Chính sách": "chinhsachbaomat.html" }
+    ],
+    "FOOTER_6COL": {
+      "STYLE": "glass",
+      "GRID": { "DESKTOP": 6, "TABLET": 3, "MOBILE": 2 },
+      "TAGLINE": {
+        "TITLE": "Thuê xe máy uy tín – Nguyễn Tú",
+        "DESC": "Giao xe 20–40 phút • Giá minh bạch • Giấy tờ đầy đủ • Hỗ trợ 24/7"
+      },
+      "COLS": {
+        "col1_TrangChu": [
+          { "🏠 Trang chủ": "./" },
+          { "📄 Giới thiệu": "gioithieu.html" }
+        ],
+        "col2_DichVu": [
+          { "🏷️ Bảng giá": "banggia.html" },
+          { "📅 Theo ngày": "ngay.html" },
+          { "🗓️ Theo tuần": "tuan.html" },
+          { "📆 Theo tháng": "thang.html" },
+          { "🎁 Ưu đãi": "uudai.html" },
+          { "📑 Thủ tục": "thutuc.html" },
+          { "💰 Đặt cọc": "datcoc.html" }
+        ],
+        "col3_DiaDiem": [
+          { "Long Biên": "longbien.html" },
+          { "Gia Lâm": "gialam.html" },
+          { "Phố Cổ": "phoco.html" },
+          { "Hoàn Kiếm": "hoankiem.html" },
+          { "Ba Đình": "badinh.html" },
+          { "Tây Hồ": "tayho.html" },
+          { "Đống Đa": "dongda.html" },
+          { "Cầu Giấy": "caugiay.html" },
+          { "Hà Đông": "hadong.html" },
+          { "Thanh Xuân": "thanhxuan.html" },
+          { "Từ Liêm": "tuliem.html" },
+          { "Ga Hà Nội": "gahn.html" }
+        ],
+        "col4_ThongTin": [
+          { "❓ FAQ": "faq.html" },
+          { "📜 Điều khoản sử dụng": "dieukhoansudung.html" },
+          { "🔒 Chính sách bảo mật": "chinhsachbaomat.html" }
+        ],
+        "col5_LienHe": [
+          { "💬 Liên hệ": "lienhe.html" },
+          { "🌐 Website": "https://thuexemaynguyentu.com" },
+          { "📞 Gọi": "tel:+84942467674" },
+          { "💬 Zalo": "https://zalo.me/0942467674" },
+          { "🟢 WhatsApp": "https://wa.me/84942467674" }
+        ],
+        "col6_Social": [
+          { "Facebook": "https://m.facebook.com/chothuexemay0857255868/" },
+          { "Instagram": "https://www.instagram.com/nguyentumotorbike/" },
+          { "YouTube": "https://www.youtube.com/channel/UCvUBwV24U4c5-q1iJ-ZL0Rg" },
+          { "TripAdvisor": "https://www.tripadvisor.com.vn/Attraction_Review-g21333608-d9826317-Reviews-Nguyen_Tu_Motorbike_Rental-Long_Bien_Hanoi.html" }
+        ]
+      },
+      "TRUST_STRIP": "⭐ 4.9/5 từ khách hàng • Giao xe 20–40 phút • Hỗ trợ 24/7 • Xe bảo dưỡng định kỳ",
+      "QUICKCALL_DOCK": {
+        "SIDE": "left",
+        "TOGGLE": true,
+        "BUTTONS": [
+          { "📍 Bản đồ": "https://maps.google.com/?q=112%20Nguyen%20Van%20Cu%20Long%20Bien%20Ha%20Noi" },
+          { "💬 Zalo": "https://zalo.me/0942467674" },
+          { "📞 Gọi": "tel:+84942467674" },
+          { "🟢 WhatsApp": "https://wa.me/84942467674" }
+        ]
+      },
+      "SOCIAL_STYLE": {
+        "CONTAINER": ".social-inline",
+        "SIZE": 34,
+        "RADIUS": 14,
+        "GLASS": true,
+        "ICON_COLOR": "currentColor",
+        "HOVER": { "ACCENT": "var(--accent)", "TEXT": "#fff", "LIFT": 2, "SHADOW": "0 6px 20px rgba(10,132,255,0.35)" },
+        "DARK_GLASS": "rgba(12,13,15,0.35)"
+      }
+    }
+  }
+}
+
+BODY_SECTIONS = {
+  USE_FADEIN: true,
+  USE_SCROLL_ANIM: true,
+  SECTIONS: [
+    {
+      TITLE: "Giới thiệu thuê xe máy Hoàn Kiếm, Hà Nội",
+      TYPE: "intro",
+      CONTENT: [
+        "Dịch vụ cho thuê xe máy Nguyễn Tú cung cấp các dòng xe ga, xe số, xe điện mới, giao tận nơi chỉ trong 20–40 phút.",
+        "Thủ tục đơn giản – chỉ cần CCCD hoặc hộ chiếu. Hỗ trợ 24/7 cho du khách và dân văn phòng tại Hà Nội."
+      ]
+    },
+    {
+      TITLE: "Lý do nên chọn Nguyễn Tú",
+      TYPE: "benefits",
+      POINTS: [
+        "🚀 Xe mới, sạch, bảo dưỡng thường xuyên.",
+        "📞 Hỗ trợ kỹ thuật và giao nhận tận nơi nhanh chóng.",
+        "💰 Giá minh bạch, không chi phí ẩn.",
+        "🧾 Thủ tục nhanh – nhận xe chỉ trong vài phút."
+      ]
+    },
+    {
+      TITLE: "Quy trình thuê xe",
+      TYPE: "steps",
+      STEPS: [
+        "1️⃣ Chọn loại xe phù hợp nhu cầu (ga / số / điện).",
+        "2️⃣ Liên hệ qua Zalo hoặc gọi trực tiếp.",
+        "3️⃣ Xác nhận vị trí, thời gian, nhận xe sau 20–40 phút.",
+        "4️⃣ Kiểm tra xe, ký nhận và bắt đầu hành trình."
+      ]
+    },
+    {
+      TITLE: "Khách hàng nói gì",
+      TYPE: "testimonials",
+      REVIEWS: [
+        {"name": "Linh – Du khách", "stars": 5, "text": "Xe đẹp, giao nhanh, giá hợp lý. Dịch vụ rất chuyên nghiệp!"},
+        {"name": "Đức – Freelancer", "stars": 5, "text": "Đi êm, tiết kiệm xăng, nhân viên hỗ trợ nhiệt tình."},
+        {"name": "Sarah – Traveller", "stars": 4, "text": "Easy communication, fast delivery, good price."}
+      ]
+    },
+    {
+      TITLE: "Câu hỏi thường gặp (FAQ)",
+      TYPE: "faq",
+      QUESTIONS: [
+        {"q": "Có cần đặt cọc không?", "a": "Tùy dòng xe, thông thường chỉ cần cọc 500.000đ hoặc giữ giấy tờ tùy thân."},
+        {"q": "Có giao xe ban đêm không?", "a": "Có, chúng tôi hỗ trợ giao xe 24/7 trong nội thành Hà Nội."},
+        {"q": "Xe có được bảo dưỡng định kỳ không?", "a": "Tất cả xe đều được kiểm tra, bảo dưỡng kỹ trước khi giao khách."},
+        {"q": "Tôi có thể thuê xe bao lâu?", "a": "Thời gian linh hoạt – theo ngày, tuần, hoặc tháng. Càng lâu giá càng tốt."},
+        {"q": "Nếu xe bị hỏng giữa đường thì sao?", "a": "Liên hệ ngay hotline, sẽ có nhân viên hỗ trợ tận nơi trong thời gian ngắn."},
+        {"q": "Tôi có thể chọn dòng xe cụ thể không?", "a": "Có, bạn có thể chọn loại xe ga, xe số hoặc xe điện theo nhu cầu."},
+        {"q": "Có hỗ trợ giao xe đến khách sạn không?", "a": "Có, giao nhận tận nơi miễn phí trong bán kính 3km khu Hoàn Kiếm."},
+        {"q": "Có cần bằng lái xe không?", "a": "Có, khách cần có bằng lái hợp lệ khi thuê xe trên 50cc."}
+      ]
+    },
+    {
+      TITLE: "Liên hệ & Đặt xe ngay",
+      TYPE: "cta",
+      DESC: "Cần xe gấp ở khu Hoàn Kiếm, Long Biên, hoặc phố cổ Hà Nội? Gọi ngay để nhận xe trong 20–40 phút.",
+      BUTTONS: [
+        {"label": "📞 Gọi ngay", "href": "tel:0942467674"},
+        {"label": "💬 Chat Zalo", "href": "https://zalo.me/0942467674"},
+        {"label": "📍 Xem bản đồ", "href": "https://maps.app.goo.gl/SR1hcwnCQjPkAvDh7"}
+      ]
+    }
+  ]
+};
+
+SEO_LINKING_HINT = {
+  ENABLED: true,
+  PURPOSE: "Tăng cường internal linking tự nhiên, cải thiện SEO và trải nghiệm người dùng.",
+  RULES: [
+    "Tự động chèn 4–5 liên kết nội bộ (internal links) trong phần nội dung, đặc biệt tại các section giới thiệu, lợi ích và quy trình.",
+    "Không cần đặt chính xác href; AI tự chọn hoặc để trống placeholder phù hợp với cấu trúc trang.",
+    "Các liên kết nên hướng đến trang như: bảng giá, hướng dẫn thuê xe, kinh nghiệm, liên hệ, ưu đãi, hoặc các dịch vụ liên quan.",
+    "Giữ văn phong tự nhiên, không spam link, mỗi đoạn tối đa 1 liên kết.",
+    "Không lặp lại anchor text, ưu tiên từ khóa có ngữ nghĩa rõ."
+  ]
+};
+
+⚙️ Quy định render
+	•	Tự sinh menu và footer từ JSON trên
+	•	Tự nhận biết page active
+	•	Footer chia 6 cột glass grid, có quickcall mini
+	•	Light/Dark mode tự động, có nút ☀️/🌙 góc phải
+	•	Accent đồng bộ với theme (theo AUTO_ACCENT_PALETTE)
+	•	Ripple, fade-in, hover glow, tilt nhẹ, scroll mượt
+	•	Responsive & SEO hợp lệ
+
+⸻
+
+📞 Quick Call
+	•	Vị trí: bên trái giữa màn hình
+	•	Nút chính hình tròn glass; khi mở hiện 4 nút nhỏ:
+	•	📞 Gọi: tel:0942467674
+	•	💬 Zalo: https://zalo.me/0942467674
+	•	📍 Bản đồ: https://maps.app.goo.gl/SR1hcwnCQjPkAvDh7
+	•	💬 WhatsApp: https://wa.me/84942467674
+	•	Đóng = fa-xmark
+
+
+### 🔗 SEO_LINKING_HINT
+SEO_LINKING_HINT = {
+  ENABLED: true,
+  PURPOSE: "Tăng cường internal linking tự nhiên, cải thiện SEO và trải nghiệm người dùng.",
+  RULES: [
+    "Tự động chèn 4–5 liên kết nội bộ (internal links) trong phần nội dung.",
+    "Không cần đặt chính xác href; AI tự chọn hoặc để trống placeholder phù hợp với cấu trúc trang.",
+    "Các liên kết nên hướng đến trang như: bảng giá, hướng dẫn thuê xe, kinh nghiệm, liên hệ, ưu đãi, hoặc các dịch vụ liên quan.",
+    "Giữ văn phong tự nhiên, không spam link, mỗi đoạn tối đa 1 liên kết.",
+    "Không lặp lại anchor text, ưu tiên từ khóa có ngữ nghĩa rõ."
+  ]
+};
+
+---
+
+### 🌗 DARKMODE_TUNER
+DARKMODE_TUNER = {
+  ENABLED: true,
+  TRANSITION: "all 0.4s ease",
+  AUTO_SYNC: true,
+  FIX_CONTRAST: true,
+  MODE_TOGGLE_ICON: "☀️ / 🌙",
+  NOTES: "Bảo đảm độ tương phản AA, không nhấp nháy khi đổi theme."
+};
+
+---
+
+Mục tiêu: 1 khối Ultra App liền mạch = Menu + Hero + QuickCall (glassmorphism cao cấp, dark/light, mượt trên mọi kích thước).
+
+	•	Hero: Mini App multi-layer glass, không ảnh nền, gradient động + radial highlights; chữ cascade; CTA gradient (ripple + tilt); khi cuộn hero fade → header chuyển sang glass/translucent.
+	•	QuickCall: nút tròn bên trái, glass blur đa tầng, glow nhẹ, ripple; mở trượt 4 nút (Gọi, Zalo, Bản đồ, WhatsApp) với icon; accent theo theme; trap focus khi cần. quick call mini app
+	•	Đồng bộ: chia sẻ biến theme (--accent, radii, glass blur), cùng timing transition; dark/light toggle lưu localStorage (mặc định theo prefers-color-scheme).
+	•	A11y & perf: keyboard nav, visible focus, contrast ok, prefers-reduced-motion giảm hiệu ứng; tắt tilt/blur nặng trên thiết bị yếu.
+	
