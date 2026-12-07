@@ -1,0 +1,2 @@
+GitHub MCP write permission test - 2026-12-07.
+Harmless text file on a dedicated test branch. No production changes.
